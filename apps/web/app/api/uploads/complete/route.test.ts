@@ -92,7 +92,8 @@ function handler(database: FakeDatabase, queue = new FakeQueue()) {
     post: createUploadCompletionHandler({
       database,
       createQueue: () => queue,
-      createJobId: () => `job-${++number}`
+      createJobId: () => `job-${++number}`,
+      verifyObject: async () => undefined
     }),
     queue
   };
@@ -155,7 +156,7 @@ test("creates one initial version and one proxy job for a valid completion", asy
   }]);
 });
 
-test("repeating completion returns the existing version and job without re-enqueueing", async () => {
+test("repeating completion returns the existing version and job with the same BullMQ job id", async () => {
   const database = new FakeDatabase([storedAsset()]);
   const { post, queue } = handler(database);
 
@@ -165,7 +166,8 @@ test("repeating completion returns the existing version and job without re-enque
   assert.deepEqual(await second.json(), await first.json());
   assert.equal(database.versions.size, 1);
   assert.equal(database.jobs.size, 1);
-  assert.equal(queue.jobs.length, 1);
+  assert.equal(queue.jobs.length, 2);
+  assert.equal(queue.jobs[0]?.options.jobId, queue.jobs[1]?.options.jobId);
 });
 
 test("cannot finalize a key belonging to a different asset", async () => {

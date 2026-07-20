@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { Queue } from "bullmq";
+import { HeadObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { Pool } from "pg";
 
 const QUEUE_NAME = "media-processing";
@@ -36,6 +37,7 @@ type UploadCompletionDependencies = {
   database: CompletionDatabase;
   createQueue(): CompletionQueue;
   createJobId(): string;
+  verifyObject(upload: UploadCompletion): Promise<void>;
 };
 
 type UploadCompletion = {
@@ -79,6 +81,28 @@ function queue(): CompletionQueue {
   return new Queue<TranscodeJob>(QUEUE_NAME, { connection: { url: redisUrl } });
 }
 
+function objectStore() {
+  const endpoint = process.env.S3_ENDPOINT;
+  const bucket = process.env.S3_BUCKET;
+  if (!endpoint || !bucket || !process.env.S3_ACCESS_KEY_ID || !process.env.S3_SECRET_ACCESS_KEY) {
+    throw new Error("Object storage has not been configured.");
+  }
+  const client = new S3Client({
+    endpoint,
+    region: process.env.S3_REGION ?? "syd1",
+    credentials: { accessKeyId: process.env.S3_ACCESS_KEY_ID, secretAccessKey: process.env.S3_SECRET_ACCESS_KEY }
+  });
+  return { client, bucket };
+}
+
+async function verifyObject(upload: UploadCompletion) {
+  const storage = objectStore();
+  const head = await storage.client.send(new HeadObjectCommand({ Bucket: storage.bucket, Key: upload.key }));
+  if (Number(head.ContentLength) !== upload.bytes || head.ContentType !== upload.contentType) {
+    throw new CompletionError(400, "The uploaded object does not match its upload intent.");
+  }
+}
+
 function mediaKind(contentType: string): MediaKind | null {
   if (contentType.startsWith("image/")) return "image";
   if (contentType.startsWith("video/")) return "video";
@@ -114,6 +138,7 @@ function jobIdempotencyKey(asset: AssetRow, versionId: string) {
 }
 
 async function finalizeUpload(upload: UploadCompletion, dependencies: UploadCompletionDependencies) {
+  await dependencies.verifyObject(upload);
   const client = await dependencies.database.connect();
   let transactionStarted = false;
   let processingQueue: CompletionQueue | undefined;
@@ -151,20 +176,17 @@ async function finalizeUpload(upload: UploadCompletion, dependencies: UploadComp
     )).rows[0]?.id;
     if (!processingJobId) throw new Error("Unable to create the processing job.");
 
-    if (insertedJob.rows.length > 0) {
-      processingQueue = dependencies.createQueue();
-      await processingQueue.add(QUEUE_NAME, {
-        assetId: asset.id,
-        versionId,
-        originalKey: asset.original_key,
-        originalFilename: asset.original_filename,
-        mediaKind: asset.media_kind,
-        profileId: PROFILE_ID
-      }, { jobId: processingJobId });
-    }
-
     await client.query("COMMIT");
     transactionStarted = false;
+    processingQueue = dependencies.createQueue();
+    await processingQueue.add(QUEUE_NAME, {
+      assetId: asset.id,
+      versionId,
+      originalKey: asset.original_key,
+      originalFilename: asset.original_filename,
+      mediaKind: asset.media_kind,
+      profileId: PROFILE_ID
+    }, { jobId: processingJobId });
     return { assetId: asset.id, versionId, processingJobId, state: "queued" as const };
   } catch (error) {
     if (transactionStarted) await client.query("ROLLBACK").catch(() => undefined);
@@ -191,5 +213,6 @@ export function createUploadCompletionHandler(dependencies: UploadCompletionDepe
 export const POST = createUploadCompletionHandler({
   database: { connect: () => database().connect() },
   createQueue: queue,
-  createJobId: randomUUID
+  createJobId: randomUUID,
+  verifyObject
 });

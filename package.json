@@ -1,0 +1,16 @@
+{
+  "name": "photosharing",
+  "private": true,
+  "packageManager": "pnpm@11.14.0",
+  "scripts": {
+    "build": "pnpm --filter @photosharing/core build && pnpm --filter @photosharing/web build && pnpm --filter @photosharing/worker build",
+    "dev": "pnpm --filter @photosharing/web dev",
+    "dev:worker": "pnpm --filter @photosharing/worker dev",
+    "lint": "pnpm --filter @photosharing/web lint && pnpm --filter @photosharing/worker lint",
+    "test": "pnpm --filter @photosharing/core test && pnpm --filter @photosharing/worker test",
+    "db:migrate": "pnpm --filter @photosharing/worker migrate"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  }
+}

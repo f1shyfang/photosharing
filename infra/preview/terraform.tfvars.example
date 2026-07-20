@@ -1,0 +1,11 @@
+# `photos.michaelfeng.me` avoids changing the existing apex domain.
+app_hostname = "photos.michaelfeng.me"
+
+# Confirm this size is available in syd1 immediately before apply.
+kubernetes_node_size = "s-2vcpu-4gb"
+kubernetes_version   = "1.36.0-do.3"
+
+# There can be only one Container Registry on some DigitalOcean plans. Set these
+# only if this account does not already own a registry.
+create_container_registry = false
+# container_registry_name = "photosharing-michael-feng"

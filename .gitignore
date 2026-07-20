@@ -1,0 +1,12 @@
+.env
+.scratch/
+.next/
+node_modules/
+.pnpm-store/
+dist/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+backend.hcl

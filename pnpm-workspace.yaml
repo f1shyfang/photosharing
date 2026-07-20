@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+
+# tsup uses esbuild to create the worker bundle. Keep every other transitive native
+# install script explicitly blocked unless a reviewed runtime need is added.
+allowBuilds:
+  esbuild: true
+  msgpackr-extract: false
+  sharp: false
+  unrs-resolver: false

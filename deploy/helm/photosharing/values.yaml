@@ -14,7 +14,7 @@ runtimeSecret:
 web:
   replicaCount: 1
   service:
-    type: ClusterIP
+    type: LoadBalancer
     port: 80
   resources:
     requests:

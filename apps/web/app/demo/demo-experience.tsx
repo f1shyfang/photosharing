@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, OrbitControls, useGLTF } from "@react-three/drei";
+import { OrbitControls, useGLTF } from "@react-three/drei";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Suspense, useLayoutEffect, useRef } from "react";
@@ -53,7 +53,6 @@ function CameraScene({
     <Suspense fallback={null}>
       <CameraModel progress={progress} apertureRef={apertureRef} />
     </Suspense>
-    <Environment preset="studio" />
     <OrbitControls enableZoom={false} enablePan={false} enableRotate={false} />
   </Canvas>;
 }

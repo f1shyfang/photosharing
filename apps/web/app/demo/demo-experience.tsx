@@ -46,11 +46,13 @@ function CameraScene({
   progress: React.MutableRefObject<number>;
   apertureRef: React.RefObject<HTMLDivElement | null>;
 }) {
-  return <Canvas camera={{ position: [0, 0.15, 5.5], fov: 30 }} dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }}>
+  return <Canvas className="camera-renderer" fallback={<CameraFallback />} camera={{ position: [0, 0.15, 5.5], fov: 30 }} dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }}>
     <ambientLight intensity={1.5} />
     <directionalLight position={[3, 4, 4]} intensity={3.2} color="#fff4dd" />
     <directionalLight position={[-4, 1, 2]} intensity={1.4} color="#d7e5dc" />
-    <CameraModel progress={progress} apertureRef={apertureRef} />
+    <Suspense fallback={null}>
+      <CameraModel progress={progress} apertureRef={apertureRef} />
+    </Suspense>
     <Environment preset="studio" />
     <OrbitControls enableZoom={false} enablePan={false} enableRotate={false} />
   </Canvas>;
@@ -86,11 +88,9 @@ export function DemoExperience() {
           Explore the workspace <span aria-hidden="true">↓</span>
         </a>
         <div className="camera-canvas">
-          <Suspense fallback={<CameraFallback />}>
-            <CameraScene progress={progress} apertureRef={apertureRef} />
-          </Suspense>
+          <CameraFallback />
+          <CameraScene progress={progress} apertureRef={apertureRef} />
         </div>
-        <CameraFallback />
         <div className="camera-aperture" ref={apertureRef} aria-hidden="true" />
         <div className="camera-scene-hint">Scroll to explore <span aria-hidden="true">↓</span></div>
       </div>

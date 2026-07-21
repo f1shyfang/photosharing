@@ -13,14 +13,14 @@ type Asset = {
 };
 
 const assets: Asset[] = [
-  { id: "golden-hour", title: "Golden hour", image: "https://images.unsplash.com/photo-1519608487953-e999c86e7452?auto=format&fit=crop&w=1200&q=86", kind: "Photo", state: "Ready", details: "RAW · 24 MP", date: "Today, 4:21 pm" },
-  { id: "harbour-swim", title: "Harbour swim", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=86", kind: "Photo", state: "Ready", details: "RAW · 24 MP", date: "Today, 4:16 pm" },
-  { id: "city-window", title: "City window", image: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=86", kind: "Photo", state: "Ready", details: "RAW · 24 MP", date: "Today, 3:58 pm" },
-  { id: "late-lunch", title: "Late lunch", image: "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1200&q=86", kind: "Photo", state: "Processing", details: "HEIC · previewing", date: "Today, 3:42 pm" },
-  { id: "coast-drive", title: "Coast drive", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=86", kind: "Video", state: "Ready", details: "4K · 00:18", date: "Yesterday" },
-  { id: "blue-room", title: "Blue room", image: "https://images.unsplash.com/photo-1519608487953-e999c86e7452?auto=format&fit=crop&w=1200&q=86&sat=-35", kind: "Photo", state: "Ready", details: "RAW · 24 MP", date: "Yesterday" },
-  { id: "market-flowers", title: "Market flowers", image: "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1200&q=86", kind: "Photo", state: "Ready", details: "RAW · 24 MP", date: "Friday" },
-  { id: "shadows", title: "Shadows", image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=86", kind: "Photo", state: "Ready", details: "RAW · 24 MP", date: "Friday" }
+  { id: "golden-hour", title: "Golden hour", image: "/demo-gallery/golden-hour.jpg", kind: "Photo", state: "Ready", details: "RAW · 24 MP", date: "Today, 4:21 pm" },
+  { id: "harbour-swim", title: "Harbour swim", image: "/demo-gallery/harbour-swim.jpg", kind: "Photo", state: "Ready", details: "RAW · 24 MP", date: "Today, 4:16 pm" },
+  { id: "city-window", title: "City window", image: "/demo-gallery/city-window.jpg", kind: "Photo", state: "Ready", details: "RAW · 24 MP", date: "Today, 3:58 pm" },
+  { id: "late-lunch", title: "Late lunch", image: "/demo-gallery/late-lunch.jpg", kind: "Photo", state: "Processing", details: "HEIC · previewing", date: "Today, 3:42 pm" },
+  { id: "coast-drive", title: "Coast drive", image: "/demo-gallery/coast-drive.jpg", kind: "Video", state: "Ready", details: "4K · 00:18", date: "Yesterday" },
+  { id: "blue-room", title: "Blue room", image: "/demo-gallery/blue-room.jpg", kind: "Photo", state: "Ready", details: "RAW · 24 MP", date: "Yesterday" },
+  { id: "market-flowers", title: "Market flowers", image: "/demo-gallery/market-flowers.jpg", kind: "Photo", state: "Ready", details: "RAW · 24 MP", date: "Friday" },
+  { id: "shadows", title: "Shadows", image: "/demo-gallery/shadows.jpg", kind: "Photo", state: "Ready", details: "RAW · 24 MP", date: "Friday" }
 ];
 
 const Icon = ({ name }: { name: "grid" | "search" | "upload" | "edit" | "share" | "close" | "more" | "check" }) => {

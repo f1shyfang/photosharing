@@ -37,7 +37,7 @@ const Icon = ({ name }: { name: "grid" | "search" | "upload" | "edit" | "share" 
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 };
 
-export function GalleryWorkspace() {
+export function GalleryWorkspace({ mode = "app" }: { mode?: "app" | "demo" }) {
   const [selectedIds, setSelectedIds] = useState<string[]>(["golden-hour"]);
   const [filter, setFilter] = useState<"All" | "Photos" | "Video">("All");
   const [editorOpen, setEditorOpen] = useState(false);
@@ -62,6 +62,10 @@ export function GalleryWorkspace() {
       </header>
 
       <section className="workspace" id="library">
+        {mode === "demo" && <div className="demo-context" role="note">
+          <span>Interactive preview</span>
+          <p>Select a version, make a non-destructive edit, or create a private share.</p>
+        </div>}
         <div className="collection-heading">
           <div><p className="breadcrumb">Library <span>/</span> Winter weekend</p><h1>Winter weekend</h1><p className="collection-note">28 originals · 18 ready to share</p></div>
           <button className="button primary"><Icon name="upload"/> Add media</button>
@@ -94,7 +98,7 @@ export function GalleryWorkspace() {
               <p className="details">{selected.details} <span>·</span> {selected.date}</p>
               <div className="ready-row"><span className="state ready"><i/>Ready to share</span><span>Instagram feed</span></div>
               <div className="action-stack">
-                <button className="button primary" onClick={() => setShareOpen(true)}><Icon name="share"/> Share {selectedIds.length > 1 ? `${selectedIds.length} items` : "version"}</button>
+                <button className="button primary" onClick={() => setShareOpen(true)}><Icon name="share"/> {mode === "demo" ? "Create a private share" : `Share ${selectedIds.length > 1 ? `${selectedIds.length} items` : "version"}`}</button>
                 <button className="button secondary" onClick={() => setEditorOpen(true)}><Icon name="edit"/> Make an edit</button>
               </div>
               <div className="preservation-note"><strong>Original protected</strong><p>Edits create a new version. Your source file stays untouched.</p></div>

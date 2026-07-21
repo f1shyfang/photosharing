@@ -94,7 +94,7 @@ export function DemoExperience() {
         <div className="camera-scene-hint">Scroll to explore <span aria-hidden="true">↓</span></div>
       </div>
     </section>
-    <section className="demo-workspace" id="demo-workspace" aria-label="Photoflow demo workspace"><GalleryWorkspace /></section>
+    <section className="demo-workspace" id="demo-workspace" aria-label="Photoflow demo workspace"><GalleryWorkspace mode="demo" /></section>
   </main>;
 }
 

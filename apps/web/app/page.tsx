@@ -1,5 +1,5 @@
-import { GalleryWorkspace } from "./workspace";
+import { LandingPage } from "./landing-page";
 
 export default function Page() {
-  return <GalleryWorkspace />;
+  return <LandingPage />;
 }

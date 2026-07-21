@@ -1,0 +1,11 @@
+import { clerkMiddleware } from "@clerk/nextjs/server";
+
+export default clerkMiddleware();
+
+export const config = {
+  matcher: [
+    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|png|jpg|jpeg|gif|svg|ico|webp|mp4|webm|woff2?|ttf|map)).*)",
+    "/(api|trpc)(.*)",
+    "/__clerk/:path*",
+  ],
+};

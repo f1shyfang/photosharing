@@ -17,7 +17,7 @@ export function LandingPage() {
         <div className="landing-actions">
           <Show when="signed-out">
             <SignInButton mode="modal"><button className="text-button">Sign in</button></SignInButton>
-            <SignUpButton mode="modal"><button className="button primary">Create account</button></SignUpButton>
+            <SignUpButton mode="modal"><button className="button secondary">Create account</button></SignUpButton>
           </Show>
           <Show when="signed-in">
             <a className="button primary" href="/workspace">Open workspace</a>
